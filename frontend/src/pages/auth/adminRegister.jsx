@@ -77,23 +77,12 @@ const AdminRegister = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Form submitted");
 
-    if (!validateForm()) {
-      console.log("Form validation failed", errors);
-      return;
-    }
+    if (!validateForm()) return;
 
     setLoading(true);
-    console.log("Sending registration request with data:", {
-      name: formData.name,
-      email: formData.email,
-      secretKey: formData.secretKey,
-      password: "[HIDDEN]",
-    });
 
     try {
-      // Send registration request to backend
       const response = await axios.post("/api/auth/signup", {
         name: formData.name,
         email: formData.email,
@@ -103,37 +92,40 @@ const AdminRegister = () => {
         role: "admin",
       });
 
-      console.log("Registration response:", response.data);
-
       if (response.data.success) {
-        // Store token in localStorage
         localStorage.setItem("token", response.data.token);
         localStorage.setItem("admin", JSON.stringify(response.data.admin));
 
-        // Set default authorization header for future requests
         axios.defaults.headers.common["Authorization"] =
           `Bearer ${response.data.token}`;
 
         toast.success("Registration successful!");
-
-        console.log("Redirecting to home page...");
-        // Redirect to DASHBOARD PAGE
         navigate("/dashboard");
-      } else {
-        console.log("Registration failed:", response.data.message);
-        toast.error(response.data.message || "Registration failed");
       }
     } catch (error) {
-      console.error("Registration error details:", error);
-      console.log("Error response:", error.response?.data);
+      const message = error.response?.data?.message;
 
-      const errorMessage =
-        error.response?.data?.message ||
-        "Registration failed. Please try again.";
-      toast.error(errorMessage);
+      // 👉 IF ADMIN ALREADY EXISTS
+      if (message === "Admin already exists with this email") {
+        setErrors((prev) => ({
+          ...prev,
+          email: "Admin already exists with this email",
+        }));
+      }
+      // 👉 BACKEND VALIDATION ERRORS
+      else if (error.response?.data?.errors) {
+        const backendErrors = {};
+        error.response.data.errors.forEach((err) => {
+          backendErrors[err.path] = err.msg;
+        });
+        setErrors(backendErrors);
+      }
+      // 👉 OTHER ERRORS
+      else {
+        toast.error(message || "Registration failed");
+      }
     } finally {
       setLoading(false);
-      console.log("Loading set to false");
     }
   };
 
