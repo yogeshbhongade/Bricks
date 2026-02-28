@@ -24,7 +24,7 @@ app.use(
     origin: [
       "http://localhost:5173",
       "http://localhost:5174",
-      "https://bricks-one.vercel.app",
+      "bricks-theta.vercel.app",
       "https://bricks-git-main-vivek-kumars-projects-c1d529b0.vercel.app",
       "https://bricks-57eppq6no-vivek-kumars-projects-c1d529b0.vercel.app",
     ],
