@@ -57,7 +57,7 @@ const ProductDetails = ({ product, onBack }) => {
       try {
         setLoading(true);
         const response = await fetch(
-          `http://localhost:4000/api/products/${productId}`,
+          `http://localhost:5000/api/products/${productId}`,
         );
         const data = await response.json();
 
@@ -79,11 +79,11 @@ const ProductDetails = ({ product, onBack }) => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 
-  if (!product) return <ProductNotFound onBack={onBack} />;
-
   const [activeImg, setActiveImg] = useState(
     product.images?.[0] || product.image,
   );
+  if (!product) return <ProductNotFound onBack={onBack} />;
+
 
   return (
     <motion.div
