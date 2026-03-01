@@ -441,7 +441,7 @@ router.get("/me", protect, async (req, res) => {
     const admin = await Admin.findById(req.admin.id).lean();
     res.status(200).json({
       success: true,
-      admin,
+      admin: req.admin,
     });
   } catch (error) {
     console.error(error);
