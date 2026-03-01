@@ -47,7 +47,7 @@ const ProfileSettings = ({ onCancel }) => {
     const fetchProfile = async () => {
       try {
         const token = localStorage.getItem("token");
-        const res = await axios.get("/api/profile/me", {
+        const res = await axios.get("/api/auth/me", {
           headers: { Authorization: `Bearer ${token}` },
           withCredentials: true,
         });
@@ -288,14 +288,14 @@ const ProfileSettings = ({ onCancel }) => {
                   onChange={handleChange}
                   placeholder="e.g. John Doe"
                 />
-                <InputField
+                {/* <InputField
                   label="Date of Birth"
                   name="dob"
                   type="date"
                   value={profile.dob}
                  
                   onChange={handleChange}
-                />
+                /> */}
                 <InputField
                   label="Contact Number"
                   name="phone"
@@ -319,7 +319,7 @@ const ProfileSettings = ({ onCancel }) => {
             </div>
 
             {/* LOCATION DETAILS */}
-            <Section
+            {/* <Section
               title="Location Details"
               icon={<MapPin size={16} className="text-red-700" />}
             >
@@ -362,7 +362,7 @@ const ProfileSettings = ({ onCancel }) => {
                   placeholder="India"
                 />
               </div>
-            </Section>
+            </Section> */}
 
             <div className="px-4">
               <div className="h-[3px] bg-red-700" />
