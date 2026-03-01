@@ -378,9 +378,9 @@ export default function Privacy() {
                         </p>
                       </div>
                     </div>
-                    <div className="flex justify-center md:w-32">
+                    {/* <div className="flex justify-center mt-6 md:w-32">
                       <Globe className="w-20 h-20 text-stone-200" />
-                    </div>
+                    </div> */}
                   </div>
                 </div>
               </motion.section>
