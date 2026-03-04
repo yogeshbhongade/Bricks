@@ -20,8 +20,6 @@ const ProfileSettings = ({ onCancel }) => {
     role: "admin",
     email: "",
     phone: "",
-    dob: "",
-    address: "",
     district: "",
     state: "",
     pinCode: "",
@@ -59,12 +57,6 @@ const ProfileSettings = ({ onCancel }) => {
             email: data.email || "",
             role: data.role || "admin",
             phone: data.phone || "",
-            dob: data.dob || "",
-            address: data.address || "",
-            district: data.district || "",
-            state: data.state || "",
-            pinCode: data.pinCode || "",
-            country: data.country || "",
           };
           setProfile(loaded);
           setSavedProfile(loaded);
@@ -135,12 +127,6 @@ const ProfileSettings = ({ onCancel }) => {
         {
           name: profile.name,
           phone: profile.phone,
-          dob: profile.dob,
-          address: profile.address,
-          district: profile.district,
-          state: profile.state,
-          pinCode: profile.pinCode,
-          country: profile.country,
         },
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -289,14 +275,6 @@ const ProfileSettings = ({ onCancel }) => {
                   placeholder="e.g. John Doe"
                 />
                 <InputField
-                  label="Date of Birth"
-                  name="dob"
-                  type="date"
-                  value={profile.dob}
-                 
-                  onChange={handleChange}
-                />
-                <InputField
                   label="Contact Number"
                   name="phone"
                   value={profile.phone}
@@ -315,54 +293,8 @@ const ProfileSettings = ({ onCancel }) => {
             </Section>
 
             <div className="px-4">
-              <div className="h-[3px] bg-rd-700" />
+              <div className="h-[3px] bg-red-700" />
             </div>
-
-            {/* LOCATION DETAILS */}
-            <Section
-              title="Location Details"
-              icon={<MapPin size={16} className="text-red-700" />}
-            >
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="md:col-span-2">
-                  <InputField
-                    label="Full Street Address"
-                    name="address"
-                    value={profile.address}
-                    onChange={handleChange}
-                    placeholder="Building, Street, Landmark"
-                  />
-                </div>
-                <InputField
-                  label="District / City"
-                  name="district"
-                  value={profile.district}
-                  onChange={handleChange}
-                  placeholder="City Name"
-                />
-                <InputField
-                  label="State"
-                  name="state"
-                  value={profile.state}
-                  onChange={handleChange}
-                  placeholder="State Name"
-                />
-                <InputField
-                  label="Pin Code"
-                  name="pinCode"
-                  value={profile.pinCode}
-                  onChange={handleChange}
-                  placeholder="000000"
-                />
-                <InputField
-                  label="Country"
-                  name="country"
-                  value={profile.country}
-                  onChange={handleChange}
-                  placeholder="India"
-                />
-              </div>
-            </Section>
 
             <div className="px-4">
               <div className="h-[3px] bg-red-700" />
