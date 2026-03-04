@@ -200,7 +200,7 @@ export default function ProjectPage() {
       location: "Chennai",
       architect: "Industrial Innovations",
       image:
-        "https://images.unsplash.com/photo-1581092335871-4c7fd9f8f1b5?w=800&q=80",
+        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80",
       description: "Advanced automobile assembly line with robotic automation.",
       details: {
         area: "750,000 sq ft",
@@ -320,7 +320,7 @@ export default function ProjectPage() {
       location: "Nagpur",
       architect: "Logistics Design Solutions",
       image:
-        "https://images.unsplash.com/photo-1586528116311-2630a57b52b9?w=800&q=80",
+        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80",
       description:
         "Modern warehouse with automated storage and retrieval system.",
       details: {
