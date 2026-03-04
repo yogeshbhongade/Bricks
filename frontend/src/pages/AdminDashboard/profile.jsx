@@ -296,10 +296,6 @@ const ProfileSettings = ({ onCancel }) => {
               <div className="h-[3px] bg-red-700" />
             </div>
 
-            <div className="px-4">
-              <div className="h-[3px] bg-red-700" />
-            </div>
-
             {/* SECURITY & AUTHENTICATION */}
             <Section
               title="Security & Authentication"
