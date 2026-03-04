@@ -679,43 +679,34 @@ export default function Blog() {
 <section className="w-full px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 py-8 sm:py-10">
   <div className="max-w-7xl mx-auto">
     <div className="bg-white rounded-xl md:rounded-2xl shadow-lg border border-gray-100">
-
       {/* Header */}
       <div className="bg-gradient-to-r from-red-700 to-red-600 px-4 md:px-6 py-3 rounded-t-xl md:rounded-t-2xl">
         <h3 className="text-base md:text-lg font-semibold text-white flex items-center gap-2">
-          <Filter size={16} />
+          <Filter size={16} className="md:w-4 md:h-4" />
           Find Articles
         </h3>
       </div>
 
-      {/* Filter Content */}
+      {/* 2-Line Filter Content */}
       <div className="p-4 md:p-5">
-
-        <div className="flex flex-col lg:flex-row lg:items-center gap-4">
-
-          {/* LEFT SIDE → Search + Quick Categories */}
-          <div className="flex-1 flex flex-col md:flex-row md:items-center gap-3">
-
-            {/* Search */}
+        <div className="flex flex-col md:flex-row gap-3">
+          {/* Line 1: Search + Quick Links (moved to left) */}
+          <div className="flex-1 flex flex-col sm:flex-row gap-3">
+            {/* Search - Compact */}
             <div className="flex-1">
               <div className="relative">
-                <Search
-                  size={16}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
-                />
-
+                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                 <input
                   type="text"
                   placeholder="Search articles..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-8 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm outline-none focus:ring-0"
+                  className="w-full pl-9 pr-8 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm outline-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
                 />
-
                 {searchQuery && (
-                  <button
-                    onClick={() => setSearchQuery("")}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  <button 
+                    onClick={() => setSearchQuery('')} 
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 outline-none focus:outline-none focus:ring-0"
                   >
                     <X size={14} />
                   </button>
@@ -723,80 +714,66 @@ export default function Blog() {
               </div>
             </div>
 
-            {/* Quick Category Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide pb-1">
-
-              <span className="text-xs text-gray-500 whitespace-nowrap flex-shrink-0">
-                Quick:
-              </span>
-
-              {categories.slice(0, 4).map((cat) => (
+            {/* Quick Category Pills - Moved here from Line 2 */}
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs text-gray-500 mr-1 whitespace-nowrap">Quick:</span>
+              {categories.slice(0, 4).map(cat => (
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`flex-shrink-0 px-3 py-1.5 rounded-md text-xs font-medium transition-all whitespace-nowrap ${
+                  className={`px-2.5 py-1.5 rounded-md text-xs font-medium transition-all outline-none focus:outline-none focus:ring-0 whitespace-nowrap ${
                     selectedCategory === cat
-                      ? "bg-red-600 text-white"
-                      : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                      ? 'bg-red-600 text-white'
+                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                   }`}
                 >
                   {cat}
-                  {cat !== "All" &&
-                    ` (${categoryCounts[cat] || 0})`}
+                  {cat !== 'All' && ` (${categoryCounts[cat] || 0})`}
                 </button>
               ))}
             </div>
           </div>
 
-          {/* RIGHT SIDE → Results + Active Filters */}
-          <div className="flex flex-wrap items-center justify-between lg:justify-end gap-2">
-
-            {/* Result Count */}
-            <span className="text-xs text-gray-500 whitespace-nowrap">
-              <span className="font-semibold text-red-600">
-                {filteredPosts.length}
-              </span>{" "}
-              articles
+          {/* Line 2: Results Count Only (moved to right) */}
+          <div className="flex items-center justify-end gap-2">
+            <span className="text-xs text-gray-500">
+              <span className="font-semibold text-red-600">{filteredPosts.length}</span> articles
             </span>
-
-            {/* Active Filters */}
-            {(selectedCategory !== "All" || searchQuery) && (
-              <div className="flex flex-wrap items-center gap-1">
-
-                {selectedCategory !== "All" && (
+            
+            {/* Active Filters (if any) */}
+            {(selectedCategory !== 'All' || searchQuery) && (
+              <div className="flex items-center gap-1">
+                {selectedCategory !== 'All' && (
                   <span className="inline-flex items-center gap-1 px-2 py-1 bg-red-50 text-red-700 rounded-md text-xs border border-red-200">
                     {selectedCategory}
                     <button 
-                      onClick={() =>
-                        setSelectedCategory("All")
-                      }
+                      onClick={() => setSelectedCategory('All')}
+                      className="outline-none focus:outline-none focus:ring-0"
                     >
                       <X size={12} />
                     </button>
                   </span>
                 )}
-
                 {searchQuery && (
                   <span className="inline-flex items-center gap-1 px-2 py-1 bg-red-50 text-red-700 rounded-md text-xs border border-red-200">
                     "{searchQuery}"
-                    <button
-                      onClick={() => setSearchQuery("")}
+                    <button 
+                      onClick={() => setSearchQuery('')}
+                      className="outline-none focus:outline-none focus:ring-0"
                     >
                       <X size={12} />
                     </button>
                   </span>
                 )}
-
-                <button
+                <button 
                   onClick={clearFilters}
-                  className="text-xs cursor-pointer text-gray-500 hover:text-gray-700 underline"
+                  className="text-xs text-gray-500 hover:text-gray-700 underline outline-none focus:outline-none focus:ring-0"
                 >
                   Clear
                 </button>
               </div>
             )}
           </div>
-
         </div>
       </div>
     </div>

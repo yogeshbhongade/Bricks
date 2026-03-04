@@ -156,6 +156,8 @@ exports.editProduct = async (req, res) => {
   }
 };
 
+
+
 exports.toggleStatus = async (req, res) => {
   try {
     const { id } = req.params;

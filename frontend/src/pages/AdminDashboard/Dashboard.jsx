@@ -521,158 +521,49 @@ const StatCard = React.memo(({ label, value, icon, color }) => {
   );
 });
 
-const ListViewCard = React.memo(
-  ({ p, toggleStatus, onEdit, onDelete, onView }) => {
-    const imageSrc = p.images && p.images.length > 0 ? p.images[0] : p.image;
-    return (
-      <div className="bg-white p-5 md:p-6 rounded-[2rem] border border-stone-200 flex flex-col md:flex-row gap-6 md:gap-8 items-start md:items-center hover:shadow-xl hover:border-orange-200 transition-all group relative">
-        <div className="w-full md:w-32 h-40 md:h-32 bg-stone-50 rounded-[1.5rem] md:rounded-[2rem] flex items-center justify-center shrink-0 overflow-hidden border border-stone-100 shadow-inner group-hover:scale-[1.02] transition-transform duration-500">
-          {imageSrc ? (
-            <img src={imageSrc} alt="" className="w-full h-full object-cover" />
-          ) : (
-            <ImageIcon
-              size={32}
-              className="text-stone-200 group-hover:text-orange-200"
-            />
-          )}
-        </div>
-
-        <div className="flex-1 w-full space-y-4">
-          <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
-            <div>
-              <div className="flex flex-wrap items-center gap-3">
-                <h3 className="text-xl md:text-2xl font-black text-[#1C1917] tracking-tight">
-                  {p.productName}
-                </h3>
-                <span
-                  className={`px-3 py-1 rounded-xl text-[9px] font-black uppercase tracking-widest border ${
-                    p.status === "Active"
-                      ? "bg-green-50 text-green-700 border-green-100"
-                      : "bg-stone-50 text-stone-500 border-stone-200"
-                  }`}
-                >
-                  {p.status}
-                </span>
-              </div>
-              <p className="text-stone-500 font-medium text-sm mt-1 line-clamp-1">
-                {p.shortDescription}
-              </p>
-            </div>
-
-            <div className="flex gap-2 w-full sm:w-auto">
-              <ActionButton
-                onClick={() => toggleStatus(p._id)}
-                icon={
-                  p.status === "Active" ? (
-                    <Eye className="w-4 h-4 lg:w-6 lg:h-6 text-green-600" />
-                  ) : (
-                    <EyeOff className="w-4 h-4 lg:w-6 lg:h-6 text-red-500" />
-                  )
-                }
-                className={
-                  p.status === "Active"
-                    ? "bg-green-50 hover:bg-green-100 border-green-200"
-                    : "bg-red-50 hover:bg-red-100 border-red-200"
-                }
-                tooltip={
-                  p.status === "Active" ? "Product Visible" : "Product Hidden"
-                }
-              />
-              <ActionButton
-                onClick={() => onEdit(p)}
-                icon={<Edit size={18} />}
-                tooltip="Modify Asset"
-              />
-              <ActionButton
-                onClick={() => onDelete(p._id)}
-                icon={<Trash2 size={18} />}
-                variant="danger"
-                tooltip="Decommission"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 pt-4 border-t border-stone-100 items-end">
-            <InfoBlock
-              label="Batch Size"
-              value={p.specifications?.size || "N/A"}
-              icon={<Settings2 size={12} />}
-            />
-            <InfoBlock
-              label="Application"
-              value={p.usageArea}
-              icon={<HardHat size={12} />}
-            />
-            <button
-              onClick={() => onView(p)}
-              className="sm:ml-auto w-full sm:w-fit p-3 text-red-700  rounded-xl hover:text-red-800  md:hover:scale-105  border-b-2 border-red-200 font-semibold hover:border-red-700 pb-1 flex transition-all duration-300 items-center justify-center gap-2"
-            >
-              <span className="sm:hidden font-bold text-xs uppercase tracking-widest">
-                View Details
-              </span>
-              <ArrowUpRight size={16} />
-            </button>
-          </div>
-        </div>
+const ListViewCard = React.memo(({ p, toggleStatus, onEdit, onDelete, onView }) => {
+  const imageSrc = p.images && p.images.length > 0 ? p.images[0] : p.image;
+  return (
+    <div className="bg-white p-5 md:p-6 rounded-[2rem] border border-stone-200 flex flex-col md:flex-row gap-6 md:gap-8 items-start md:items-center hover:shadow-xl hover:border-orange-200 transition-all group relative">
+      <div className="w-full md:w-32 h-40 md:h-32 bg-stone-50 rounded-[1.5rem] md:rounded-[2rem] flex items-center justify-center shrink-0 overflow-hidden border border-stone-100 shadow-inner group-hover:scale-[1.02] transition-transform duration-500">
+        {imageSrc ? (
+          <img src={imageSrc} alt="" className="w-full h-full object-cover" />
+        ) : (
+          <ImageIcon
+            size={32}
+            className="text-stone-200 group-hover:text-orange-200"
+          />
+        )}
       </div>
-    );
-  },
-);
 
-const GridViewCard = React.memo(
-  ({ p, toggleStatus, onEdit, onDelete, onView }) => {
-    const imageSrc =
-      p.images && p.images.length > 0 ? p.images[0] : p.image || null;
-
-    return (
-      <div className="bg-white p-4 rounded-[1.5rem] border border-stone-200 hover:shadow-2xl transition-all group h-full flex flex-col">
-        <div className="w-full h-48 bg-stone-50 rounded-[1.5rem] mb-4 overflow-hidden border border-stone-100 relative shadow-inner">
-          {imageSrc ? (
-            <img
-              src={imageSrc}
-              alt={p.productName}
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <ImageIcon
-              size={48}
-              className="text-stone-200 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-            />
-          )}
-          <div className="absolute top-4 right-4 px-3 py-1 bg-white/90 backdrop-blur rounded-xl text-[9px] font-black uppercase tracking-widest border border-stone-100 shadow-sm">
-            {p.productType}
-          </div>
-        </div>
-
-        <div className="flex-1 space-y-2 mb-6 px-1">
-          <h3 className="text-xl md:text-xl font-black text-[#1C1917] tracking-tight group-hover:text-red-600 transition-colors line-clamp-1 uppercase font-sarif">
-            {p.productName}
-          </h3>
-          <p className="text-stone-500 text-sm font-medium line-clamp-2 leading-relaxed">
-            {p.shortDescription}
-          </p>
-        </div>
-
-        <div className="space-y-4 px-1 pb-1">
-          <div className="grid grid-cols-2 gap-2">
-            <InfoBlock
-              label="Batch Size"
-              value={p.specifications?.size || "N/A"}
-              icon={<Settings2 size={12} />}
-            />
-            <InfoBlock
-              label="Application"
-              value={p.usageArea}
-              icon={<HardHat size={12} />}
-            />
+      <div className="flex-1 w-full space-y-4">
+        <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
+          <div>
+            <div className="flex flex-wrap items-center gap-3">
+              <h3 className="text-xl md:text-2xl font-black text-[#1C1917] tracking-tight">
+                {p.productName}
+              </h3>
+              <span
+                className={`px-3 py-1 rounded-xl text-[9px] font-black uppercase tracking-widest border ${
+                  p.status === "Active"
+                    ? "bg-green-50 text-green-700 border-green-100"
+                    : "bg-stone-50 text-stone-500 border-stone-200"
+                }`}
+              >
+                {p.status}
+              </span>
+            </div>
+            <p className="text-stone-500 font-medium text-sm mt-1 line-clamp-1">
+              {p.shortDescription}
+            </p>
           </div>
 
-          <div className="flex justify-between gap-2 pt-2">
+          <div className="flex gap-2 w-full sm:w-auto">
             <ActionButton
               onClick={() => toggleStatus(p._id)}
               icon={
                 p.status === "Active" ? (
-                  <Eye className="w-4 h-4 lg:w-6 lg:h-6 text-green-600" />
+                  <Eye size={18} className="text-green-600" />
                 ) : (
                   <EyeOff size={18} className="text-red-500" />
                 )
@@ -688,26 +579,131 @@ const GridViewCard = React.memo(
             />
             <ActionButton
               onClick={() => onEdit(p)}
-              icon={<Edit className="w-4 h-4 lg:w-6 lg:h-6" />}
+              icon={<Edit size={18} />}
               tooltip="Modify Asset"
             />
             <ActionButton
               onClick={() => onDelete(p._id)}
-              icon={<Trash2 className="w-4 h-4 lg:w-6 lg:h-6" />}
+              icon={<Trash2 size={18} />}
               variant="danger"
               tooltip="Decommission"
             />
-            <ActionButton
-              onClick={() => onView(p)}
-              icon={<ArrowUpRight className="w-4 h-4 lg:w-6 lg:h-6" />}
-              tooltip="View Details"
-            />
           </div>
         </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 pt-4 border-t border-stone-100 items-end">
+          <InfoBlock
+            label="Batch Size"
+            value={p.specifications?.size || "N/A"}
+            icon={<Settings2 size={12} />}
+          />
+          <InfoBlock
+            label="Application"
+            value={p.usageArea}
+            icon={<HardHat size={12} />}
+          />
+          <button
+            onClick={() => onView(p)}
+            className="sm:ml-auto w-full sm:w-fit p-3 text-red-700  rounded-xl hover:text-red-800  md:hover:scale-105  border-b-2 border-red-200 font-semibold hover:border-red-700 pb-1 flex transition-all duration-300 items-center justify-center gap-2"
+          >
+            <span className="sm:hidden font-bold text-xs uppercase tracking-widest">
+              View Details
+            </span>
+            <ArrowUpRight size={16} />
+          </button>
+        </div>
       </div>
-    );
-  },
-);
+    </div>
+  );
+});
+
+const GridViewCard = React.memo(({ p, toggleStatus, onEdit, onDelete, onView }) => {
+  const imageSrc =
+    p.images && p.images.length > 0 ? p.images[0] : p.image || null;
+
+  return (
+    <div className="bg-white p-4 rounded-[1.5rem] border border-stone-200 hover:shadow-2xl transition-all group h-full flex flex-col">
+      <div className="w-full h-48 bg-stone-50 rounded-[1.5rem] mb-4 overflow-hidden border border-stone-100 relative shadow-inner">
+        {imageSrc ? (
+          <img
+            src={imageSrc}
+            alt={p.productName}
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <ImageIcon
+            size={48}
+            className="text-stone-200 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+          />
+        )}
+        <div className="absolute top-4 right-4 px-3 py-1 bg-white/90 backdrop-blur rounded-xl text-[9px] font-black uppercase tracking-widest border border-stone-100 shadow-sm">
+          {p.productType}
+        </div>
+      </div>
+
+      <div className="flex-1 space-y-2 mb-6 px-1">
+        <h3 className="text-xl md:text-xl font-black text-[#1C1917] tracking-tight group-hover:text-red-600 transition-colors line-clamp-1 uppercase font-sarif">
+          {p.productName}
+        </h3>
+        <p className="text-stone-500 text-sm font-medium line-clamp-2 leading-relaxed">
+          {p.shortDescription}
+        </p>
+      </div>
+
+      <div className="space-y-4 px-1 pb-1">
+        <div className="grid grid-cols-2 gap-2">
+          <InfoBlock
+            label="Batch Size"
+            value={p.specifications?.size || "N/A"}
+            icon={<Settings2 size={12} />}
+          />
+          <InfoBlock
+            label="Application"
+            value={p.usageArea}
+            icon={<HardHat size={12} />}
+          />
+        </div>
+
+        <div className="flex justify-between gap-2 pt-2">
+          <ActionButton
+            onClick={() => toggleStatus(p._id)}
+            icon={
+              p.status === "Active" ? (
+                <Eye size={18} className="text-green-600" />
+              ) : (
+                <EyeOff size={18} className="text-red-500" />
+              )
+            }
+            className={
+              p.status === "Active"
+                ? "bg-green-50 hover:bg-green-100 border-green-200"
+                : "bg-red-50 hover:bg-red-100 border-red-200"
+            }
+            tooltip={
+              p.status === "Active" ? "Product Visible" : "Product Hidden"
+            }
+          />
+          <ActionButton
+            onClick={() => onEdit(p)}
+            icon={<Edit size={18} />}
+            tooltip="Modify Asset"
+          />
+          <ActionButton
+            onClick={() => onDelete(p._id)}
+            icon={<Trash2 size={18} />}
+            variant="danger"
+            tooltip="Decommission"
+          />
+          <ActionButton
+            onClick={() => onView(p)}
+            icon={<ArrowUpRight size={18} />}
+            tooltip="View Details"
+          />
+        </div>
+      </div>
+    </div>
+  );
+});
 
 const CategoryPill = React.memo(({ label, active, onClick }) => (
   <button
@@ -732,23 +728,21 @@ const InfoBlock = React.memo(({ label, value, icon }) => (
   </div>
 ));
 
-const ActionButton = React.memo(
-  ({ icon, onClick, variant = "default", tooltip }) => (
-    <motion.button
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.9 }}
-      onClick={onClick}
-      title={tooltip}
-      className={`flex-1 sm:flex-none p-3 rounded-xl border transition-all shadow-sm flex items-center justify-center ${
-        variant === "danger"
-          ? "bg-red-50 border-red-100 text-red-600 hover:bg-red-600 hover:text-white"
-          : "bg-white border-stone-200 text-stone-500 hover:border-orange-600 hover:text-red-600"
-      }`}
-    >
-      {icon}
-    </motion.button>
-  ),
-);
+const ActionButton = React.memo(({ icon, onClick, variant = "default", tooltip }) => (
+  <motion.button
+    whileHover={{ scale: 1.1 }}
+    whileTap={{ scale: 0.9 }}
+    onClick={onClick}
+    title={tooltip}
+    className={`flex-1 sm:flex-none p-3 rounded-xl border transition-all shadow-sm flex items-center justify-center ${
+      variant === "danger"
+        ? "bg-red-50 border-red-100 text-red-600 hover:bg-red-600 hover:text-white"
+        : "bg-white border-stone-200 text-stone-500 hover:border-orange-600 hover:text-red-600"
+    }`}
+  >
+    {icon}
+  </motion.button>
+));
 
 export default Dashboard;
 

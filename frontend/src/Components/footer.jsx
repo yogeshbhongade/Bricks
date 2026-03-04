@@ -135,10 +135,8 @@ const Footer = () => {
 
       {/* Lower Footer: Copyright */}
       <div className="border-t border-white/5 bg-black/20">
-        <div className="container mx-auto px-4 sm:px-6 py-4 flex flex-col items-center justify-center">
-          <p className="w-full text-center text-[10px] sm:text-xs text-stone-500 font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] whitespace-pre-line break-words">
-            ©️{currentYear} VR AND SONS | Design & Deploy by Graphura India Private Limited | All Rights Reserves
-          </p>
+        <div className="container mx-auto px-6 py-6 flex flex-col justify-center items-center text-[10px] text-stone-500 font-bold uppercase tracking-[0.15em]">
+          <p>©️{currentYear} VR AND SONS | Design & Deploy by Graphura India Private Limited | All Rights Reserves</p>
         </div>
       </div>
     </footer>

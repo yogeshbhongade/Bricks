@@ -255,7 +255,7 @@ const InquiryPage = () => {
             <button
               type="button"
               onClick={() => navigate(-1)}
-              className="absolute top-8 right-10 flex items-center gap-2 text-stone-900  hover:text-red-600 transition-colors font-bold text-[12px] uppercase tracking-[0.3em] group z-30"
+              className="absolute top-8 right-10 flex items-center gap-2 text-stone-400 hover:text-red-600 transition-colors font-bold text-[12px] uppercase tracking-[0.3em] group z-30"
             >
               <ArrowLeft className="w-3 h-3 transition-transform group-hover:-translate-x-1" />{" "}
               Return

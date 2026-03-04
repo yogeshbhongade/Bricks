@@ -573,15 +573,14 @@ const AboutShort = () => {
               </p>
             </motion.p>
 
-         <div className="flex justify-center md:justify-start">
-  <Link
-    to="/about"
-    className="inline-flex items-center px-6 py-3 bg-red-700 text-white font-bold font-sans text-xs uppercase tracking-widest rounded-xl hover:bg-red-800 hover:-translate-y-1 transition-all duration-300"
-  >
-    Discover Our Story
-    <ArrowRight className="w-4 h-4 ml-2" />
-  </Link>
-</div>
+            <div className="">
+              <Link
+                to="/about"
+                className="inline-flex items-center px-6 py-3  bg-red-700 text-white font-bold font-sans text-xs uppercase tracking-widest rounded-xl hover:bg-red-800   hover:-translate-y-1 transition-all duration-300"
+              >
+                Discover Our Story <ArrowRight className="w-4 h-4 ml-2" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>

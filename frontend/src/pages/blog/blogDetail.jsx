@@ -129,60 +129,40 @@ export default function BlogDetail() {
         </div>
 
         {/* Article Header - Separate from Image */}
-<div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-  <div className="max-w-4xl">
-  {/* Category + Featured */}
-  <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-5">
-    <span className="bg-red-600 text-white text-xs sm:text-sm px-4 py-1.5 rounded-full font-medium inline-flex items-center gap-1">
-      <Sparkles size={14} />
-      {post.category}
-    </span>
-
-    {post.featured && (
-      <span className="bg-red-500 text-white text-xs sm:text-sm px-4 py-1.5 rounded-full">
-        Featured
-      </span>
-    )}
-  </div>
-
-  {/* Title */}
-  <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-gray-800 mb-6 leading-tight">
-    {post.title}
-  </h1>
-
-  {/* Meta Info */}
-  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-500">
-
-    <span className="flex items-center gap-2">
-      <User size={16} />
-      {post.author}
-    </span>
-
-    <span className="hidden sm:block w-1 h-1 bg-gray-300 rounded-full"></span>
-
-    <span className="flex items-center gap-2">
-      <Calendar size={16} />
-      {post.date}
-    </span>
-
-    <span className="hidden sm:block w-1 h-1 bg-gray-300 rounded-full"></span>
-
-    <span className="flex items-center gap-2">
-      <Clock size={16} />
-      5 min read
-    </span>
-
-    <span className="hidden sm:block w-1 h-1 bg-gray-300 rounded-full"></span>
-
-    <span className="flex items-center gap-2">
-      <Eye size={16} />
-      2.5k views
-    </span>
-
-  </div>
-
-</div>
-</div>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+          <div className="flex items-center gap-3 mb-4">
+            <span className="bg-red-600 text-white text-sm px-4 py-1.5 rounded-full font-medium inline-flex items-center gap-1">
+              <Sparkles size={14} /> {post.category}
+            </span>
+            {post.featured && (
+              <span className="bg-red-500 text-white text-sm px-4 py-1.5 rounded-full">
+                Featured
+              </span>
+            )}
+          </div>
+          
+          <h1 className="text-4xl font-serif md:text-5xl lg:text-6xl font-bold text-gray-800 mb-4 leading-tight">
+            {post.title}
+          </h1>
+          
+          <div className="flex flex-wrap items-center gap-4 text-gray-500">
+            <span className="flex items-center gap-2">
+              <User size={16} /> {post.author}
+            </span>
+            <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
+            <span className="flex items-center gap-2">
+              <Calendar size={16} /> {post.date}
+            </span>
+            <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
+            <span className="flex items-center gap-2">
+              <Clock size={16} /> 5 min read
+            </span>
+            <span className="w-1 h-1 bg-gray-300 rounded-full"></span>
+            <span className="flex items-center gap-2">
+              <Eye size={16} /> 2.5k views
+            </span>
+          </div>
+        </div>
 
         {/* Featured Image - Separate Section */}
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
