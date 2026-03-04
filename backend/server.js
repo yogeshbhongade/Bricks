@@ -33,7 +33,10 @@ app.use(
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
-
+app.use((req, res, next) => {
+  console.log(`🌍 Incoming Request: ${req.method} ${req.url}`);
+  next();
+});
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/inquiry", inquiryRoutes);
@@ -42,7 +45,7 @@ app.use("/api/products", ProductRoutes);
 app.get("/", (req, res) => {
   res.json({ message: "Welcome to VR & SONS" });
 });
-
+console.log("🛣 Registering /api/profile routes");
 app.use("/api/profile", profileRoutes);
 
 // Test route for profile

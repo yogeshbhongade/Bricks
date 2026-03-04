@@ -43,12 +43,16 @@ const ProfileSettings = ({ onCancel }) => {
   // ── Fetch real admin data from backend on mount ──────────────────────────
   useEffect(() => {
     const fetchProfile = async () => {
+      console.log("🚀 fetchProfile started");
       try {
         const token = localStorage.getItem("token");
+        console.log("🔑 Token from localStorage:", token);
+        console.log("📡 Sending request to /api/profile/me");
         const res = await axios.get("/api/profile/me", {
           headers: { Authorization: `Bearer ${token}` },
           withCredentials: true,
         });
+        console.log("✅ Response received:", res.data);
         if (res.data.success) {
           const data = res.data.admin;
           const loaded = {
@@ -62,6 +66,10 @@ const ProfileSettings = ({ onCancel }) => {
           setSavedProfile(loaded);
         }
       } catch (err) {
+        console.log("❌ Axios error full object:", err);
+        console.log("❌ Axios response:", err.response);
+        console.log("❌ Axios status:", err.response?.status);
+        console.log("❌ Axios data:", err.response?.data);
         console.error("Failed to load profile:", err);
         showToastMessage("Failed to load profile data.", "error");
       } finally {
@@ -109,6 +117,11 @@ const ProfileSettings = ({ onCancel }) => {
 
   // ── Save to backend ───────────────────────────────────────────────────────
   const handleSave = async () => {
+    if (profile.newPassword && profile.newPassword.length < 8) {
+      showToastMessage("Password must be at least 8 characters!", "error");
+      return;
+    }
+
     if (
       profile.newPassword &&
       profile.newPassword !== profile.confirmPassword
