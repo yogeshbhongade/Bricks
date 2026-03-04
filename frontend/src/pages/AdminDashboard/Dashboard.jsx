@@ -28,6 +28,7 @@ const Dashboard = ({ onAddClick, onEditClick, onViewClick, onCatClick }) => {
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
+
   useEffect(() => {
     const fetchCategories = async () => {
       try {
@@ -55,8 +56,13 @@ const Dashboard = ({ onAddClick, onEditClick, onViewClick, onCatClick }) => {
   const fetchProducts = useCallback(async () => {
     setIsLoading(true);
     try {
-      const response = await fetch("/api/products/all-products");
-      const data = await response.json();
+      const response = await fetch("/api/products/all-products", {
+        headers: {
+          'Cache-Control': 'no-cache',
+          'Pragma': 'no-cache'
+        }
+      });
+       const data = await response.json();
       setProducts(data);
     } catch (err) {
       console.error("Failed to fetch products:", err);
@@ -127,15 +133,16 @@ const Dashboard = ({ onAddClick, onEditClick, onViewClick, onCatClick }) => {
         },
       });
 
-      if (response.ok) {
+      const data = await response.json();
+
+      if (response.ok && data.success) {
         setProducts((prevProducts) =>
           prevProducts.map((p) =>
-            p._id === id
-              ? { ...p, status: p.status === "Active" ? "Inactive" : "Active" }
-              : p,
-          ),
+            p._id === id ? { ...p, status: data.product.status } : p
+          )
         );
-      } else {
+      }
+      else {
         const errorData = await response.json();
         console.error("Toggle failed server-side:", errorData.message);
       }
@@ -522,7 +529,9 @@ const StatCard = React.memo(({ label, value, icon, color }) => {
 });
 
 const ListViewCard = React.memo(({ p, toggleStatus, onEdit, onDelete, onView }) => {
-  const imageSrc = p.images && p.images.length > 0 ? p.images[0] : p.image;
+  const imageSrc = (p.images && p.images.length > 0)
+    ? p.images[0]
+    : (p.image || null);
   return (
     <div className="bg-white p-5 md:p-6 rounded-[2rem] border border-stone-200 flex flex-col md:flex-row gap-6 md:gap-8 items-start md:items-center hover:shadow-xl hover:border-orange-200 transition-all group relative">
       <div className="w-full md:w-32 h-40 md:h-32 bg-stone-50 rounded-[1.5rem] md:rounded-[2rem] flex items-center justify-center shrink-0 overflow-hidden border border-stone-100 shadow-inner group-hover:scale-[1.02] transition-transform duration-500">
@@ -544,11 +553,10 @@ const ListViewCard = React.memo(({ p, toggleStatus, onEdit, onDelete, onView }) 
                 {p.productName}
               </h3>
               <span
-                className={`px-3 py-1 rounded-xl text-[9px] font-black uppercase tracking-widest border ${
-                  p.status === "Active"
-                    ? "bg-green-50 text-green-700 border-green-100"
-                    : "bg-stone-50 text-stone-500 border-stone-200"
-                }`}
+                className={`px-3 py-1 rounded-xl text-[9px] font-black uppercase tracking-widest border ${p.status === "Active"
+                  ? "bg-green-50 text-green-700 border-green-100"
+                  : "bg-stone-50 text-stone-500 border-stone-200"
+                  }`}
               >
                 {p.status}
               </span>
@@ -618,8 +626,10 @@ const ListViewCard = React.memo(({ p, toggleStatus, onEdit, onDelete, onView }) 
 });
 
 const GridViewCard = React.memo(({ p, toggleStatus, onEdit, onDelete, onView }) => {
-  const imageSrc =
-    p.images && p.images.length > 0 ? p.images[0] : p.image || null;
+
+  const imageSrc = (p.images && p.images.length > 0)
+    ? p.images[0]
+    : (p.image || null);
 
   return (
     <div className="bg-white p-4 rounded-[1.5rem] border border-stone-200 hover:shadow-2xl transition-all group h-full flex flex-col">
@@ -709,10 +719,9 @@ const CategoryPill = React.memo(({ label, active, onClick }) => (
   <button
     onClick={onClick}
     className={`px-4 md:px-6 py-2 md:py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all border whitespace-nowrap
-      ${
-        active
-          ? "bg-red-600 text-white border-red-600 shadow-lg shadow-red-100"
-          : "bg-white text-stone-500 border-stone-100 hover:border-red-600 hover:text-stone-600"
+      ${active
+        ? "bg-red-600 text-white border-red-600 shadow-lg shadow-red-100"
+        : "bg-white text-stone-500 border-stone-100 hover:border-red-600 hover:text-stone-600"
       }`}
   >
     {label}
@@ -734,11 +743,10 @@ const ActionButton = React.memo(({ icon, onClick, variant = "default", tooltip }
     whileTap={{ scale: 0.9 }}
     onClick={onClick}
     title={tooltip}
-    className={`flex-1 sm:flex-none p-3 rounded-xl border transition-all shadow-sm flex items-center justify-center ${
-      variant === "danger"
-        ? "bg-red-50 border-red-100 text-red-600 hover:bg-red-600 hover:text-white"
-        : "bg-white border-stone-200 text-stone-500 hover:border-orange-600 hover:text-red-600"
-    }`}
+    className={`flex-1 sm:flex-none p-3 rounded-xl border transition-all shadow-sm flex items-center justify-center ${variant === "danger"
+      ? "bg-red-50 border-red-100 text-red-600 hover:bg-red-600 hover:text-white"
+      : "bg-white border-stone-200 text-stone-500 hover:border-orange-600 hover:text-red-600"
+      }`}
   >
     {icon}
   </motion.button>

@@ -451,7 +451,7 @@ const ForgotPasswordOTP = () => {
                     {errors.secretKey && (
                       <span className="error-message">{errors.secretKey}</span>
                     )}
-                    <span className="field-hint">Use: Admin@1234</span>
+                    {/* <span className="field-hint">Use: Admin@1234</span> */}
                   </div>
 
                   {/* Step 1 Error Display */}

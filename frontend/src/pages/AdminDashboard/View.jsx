@@ -56,14 +56,24 @@ const ProductDetails = ({ product, onBack }) => {
 
       try {
         setLoading(true);
-        const response = await fetch(
-          `http://localhost:4000/api/products/${productId}`,
-        );
+        const response = await fetch("http://localhost:5000/api/profile/update", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${localStorage.getItem("token")}`,
+          },
+          body: JSON.stringify(formData),
+        });
         const data = await response.json();
 
         if (data.success) {
           setDetailedProduct(data.product);
         }
+        if (response.ok) {
+      alert("Profile Updated Successfully!");
+    } else {
+      alert(data.message || "Update failed");
+    }
       } catch (error) {
         console.error("Error fetching detailed data:", error);
       } finally {
@@ -125,11 +135,10 @@ const ProductDetails = ({ product, onBack }) => {
                 whileHover={{ scale: 1.12 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={() => setActiveImg(img)}
-                className={`w-14 h-14 rounded-lg overflow-hidden border-2 transition ${
-                  activeImg === img
+                className={`w-14 h-14 rounded-lg overflow-hidden border-2 transition ${activeImg === img
                     ? "border-orange-500"
                     : "border-stone-300 opacity-70"
-                }`}
+                  }`}
               >
                 <img src={img} className="w-full h-full object-cover" />
               </motion.button>
@@ -156,14 +165,14 @@ const ProductDetails = ({ product, onBack }) => {
               variants={fadeUp}
               className="text-3xl md:text-4xl font-black uppercase"
             >
-              {product.name}
+              {product.productName}
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
               className="text-sm text-stone-600 max-w-3xl"
             >
-              {product.shortDesc || "High quality construction material"}
+              {product.shortDescription || "High quality construction material"}
             </motion.p>
           </div>
         </motion.div>

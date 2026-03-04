@@ -65,6 +65,7 @@ const AddCategory = ({ onBack }) => {
 
   const handleAddCategory = async () => {
     if (!title || !image) return alert("Title and image required!");
+    setIsLoading(true);
 
     try {
       const token = localStorage.getItem("token");
@@ -205,12 +206,39 @@ const AddCategory = ({ onBack }) => {
               </div>
               <motion.button
                 disabled={isLoading}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+                whileHover={!isLoading ? { scale: 1.02 } : {}}
+                whileTap={!isLoading ? { scale: 0.98 } : {}}
                 onClick={handleAddCategory}
-                className="w-full bg-red-700 text-white py-4 cursor-pointer rounded-xl font-black shadow-lg shadow-orange-100 flex items-center justify-center gap-2"
+                className={`w-full py-4 rounded-xl font-black shadow-lg flex items-center justify-center gap-2 transition-all ${isLoading
+                    ? "bg-stone-400 cursor-not-allowed shadow-none"
+                    : "bg-red-700 text-white cursor-pointer shadow-orange-100 hover:bg-red-800"
+                  }`}
               >
-                <Plus size={20} /> Add Category
+                <AnimatePresence mode="wait">
+                  {isLoading ? (
+                    <motion.div
+                      key="loading"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      className="flex items-center gap-2"
+                    >
+                      <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <span>PROCESSING...</span>
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="idle"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      className="flex items-center gap-2"
+                    >
+                      <Plus size={20} />
+                      <span>ADD CATEGORY</span>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </motion.button>
               {isSuccess && (
                 <div className="flex items-center justify-center gap-2 text-green-600 font-bold text-sm">

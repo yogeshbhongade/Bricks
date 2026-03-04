@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { get, set } from 'idb-keyval';
+import { motion, AnimatePresence } from "framer-motion"; // <--- Add this line
 
 import {
   Save,
@@ -16,6 +17,7 @@ import {
   Droplets,
   Zap,
   Cpu,
+  Loader2
 } from "lucide-react";
 
 const ProductForm = ({ editId, onCancel }) => {
@@ -24,6 +26,8 @@ const ProductForm = ({ editId, onCancel }) => {
   const [previewImages, setPreviewImages] = useState([]);
   const [dynamicCategories, setDynamicCategories] = useState([]);
   const [isLoadingCats, setIsLoadingCats] = useState(true);
+  const [selectedFiles, setSelectedFiles] = useState([]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -64,28 +68,28 @@ const ProductForm = ({ editId, onCancel }) => {
   }, []);
 
   useEffect(() => {
-    const actualId = editId && typeof editId === 'object' 
-    ? (editId._id || editId.id) 
-    : editId;
+    const actualId = editId && typeof editId === 'object'
+      ? (editId._id || editId.id)
+      : editId;
 
     if (isEditMode && actualId && actualId !== '[object Object]') {
-      
+
       const fetchProductDetails = async () => {
-        const token = localStorage.getItem("token"); // Get the token
+        const token = localStorage.getItem("token");
         try {
           const response = await fetch(`/api/products/${actualId}`, {
             method: "GET",
             headers: {
-              "Authorization": `Bearer ${token}`, 
+              "Authorization": `Bearer ${token}`,
               "Content-Type": "application/json"
             }
           });
-           const result = await response.json();
-           console.log("Server Response:", result);
+          const result = await response.json();
 
           const product = result.product || result;
 
           if (product) {
+            const specs = product.specifications || {};
             setFormData({
               name: product.productName || "",
               type: product.productType || "",
@@ -116,6 +120,9 @@ const ProductForm = ({ editId, onCancel }) => {
 
   const handleImageChange = (e) => {
     const files = Array.from(e.target.files);
+
+    setSelectedFiles((prev) => [...prev, ...files]);
+
     files.forEach((file) => {
       const reader = new FileReader();
       reader.onloadend = () => {
@@ -132,28 +139,36 @@ const ProductForm = ({ editId, onCancel }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    const token = localStorage.getItem("token");
-    
-    const actualId = editId && typeof editId === 'object' 
-    ? (editId._id || editId.id) 
-    : editId;
+    setIsSubmitting(true);
 
-     const productData = {
-      productName: formData.name,
-      productType: formData.type,
-      usageArea: formData.application,
-      shortDescription: formData.shortDesc,
-      detailedDescription: formData.detailedDesc,
-      status: formData.status,
-      images: previewImages, 
-      specifications: {
-        strength: formData.strength,
-        size: formData.size,
-        weight: formData.weight,
-        waterAbsorption: formData.waterAbsorption
+    const token = localStorage.getItem("token");
+
+    const actualId = editId && typeof editId === 'object'
+      ? (editId._id || editId.id)
+      : editId;
+
+    const data = new FormData();
+
+    data.append("productName", formData.name);
+    data.append("productType", formData.type);
+    data.append("usageArea", formData.application);
+    data.append("shortDescription", formData.shortDesc);
+    data.append("detailedDescription", formData.detailedDesc);
+    data.append("status", formData.status);
+    data.append("specifications", JSON.stringify({
+      strength: formData.strength,
+      size: formData.size,
+      weight: formData.weight,
+      waterAbsorption: formData.waterAbsorption
+    }));
+    previewImages.forEach((img) => {
+      if (typeof img === "string" && img.startsWith("http")) {
+        data.append("images", img);
       }
-    };
+    });
+    selectedFiles.forEach((file) => {
+      data.append("images", file);
+    });
 
     try {
       const url = isEditMode
@@ -165,10 +180,9 @@ const ProductForm = ({ editId, onCancel }) => {
       const response = await fetch(url, {
         method: method,
         headers: {
-          "Content-Type": "application/json",
           "Authorization": `Bearer ${token}`
         },
-        body: JSON.stringify(productData),
+        body: data,
       });
 
       const result = await response.json();
@@ -182,6 +196,9 @@ const ProductForm = ({ editId, onCancel }) => {
     } catch (error) {
       console.error("Submission failed:", error);
       alert("Could not connect to the server.");
+    }
+    finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -278,13 +295,38 @@ const ProductForm = ({ editId, onCancel }) => {
                 </div>
                 <button
                   type="submit"
-                  className="w-full cursor-pointer  text-white py-3 rounded-xl font-black bg-red-700 transition-all shadow-xl shadow-red-700/10 flex items-center justify-center gap-3 group hover:scale-105"
+                  disabled={isSubmitting}
+                  className={`w-full cursor-pointer text-white py-3 rounded-xl font-black transition-all shadow-xl flex items-center justify-center gap-3 group hover:scale-105 ${isSubmitting ? "bg-stone-400 cursor-not-allowed" : "bg-red-700 shadow-red-700/10"
+                    }`}
                 >
-                  <Save
-                    size={20}
-                    className="group-hover:rotate-12 transition-transform"
-                  />
-                  {isEditMode ? "UPDATE PRODUCT" : "ADD PRODUCT"}
+                  <AnimatePresence mode="wait">
+                    {isSubmitting ? (
+                      <motion.div
+                        key="processing"
+                        initial={{ opacity: 0, y: 5 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -5 }}
+                        className="flex items-center gap-3"
+                      >
+                        <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                        <span>PROCESSING...</span>
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key="idle"
+                        initial={{ opacity: 0, y: 5 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -5 }}
+                        className="flex items-center gap-3"
+                      >
+                        <Save
+                          size={20}
+                          className="group-hover:rotate-12 transition-transform"
+                        />
+                        <span>{isEditMode ? "UPDATE PRODUCT" : "ADD PRODUCT"}</span>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </button>
               </div>
             </div>

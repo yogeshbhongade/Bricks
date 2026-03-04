@@ -241,7 +241,7 @@ const AdminRegister = () => {
                 {errors.secretKey && (
                   <span className="error-message">{errors.secretKey}</span>
                 )}
-                <span className="field-hint">Use: Admin@1234 (demo key)</span>
+                {/* <span className="field-hint">Use: Admin@1234 (demo key)</span> */}
               </div>
 
               <div className="form-row">
