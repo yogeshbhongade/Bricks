@@ -1,4 +1,14 @@
+# VR & Sons Bricks — robots.txt
 User-agent: *
 Allow: /
+
+# Block admin and internal routes
+Disallow: /dashboard
+Disallow: /admin-login
+Disallow: /admin-register
+Disallow: /profile
+Disallow: /ProductForm
+Disallow: /forgot-password
+Disallow: /thankyou
 
 Sitemap: https://bricks-theta.vercel.app/sitemap.xml

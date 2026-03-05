@@ -4,6 +4,7 @@ import { ArrowRight, Hammer, Palette, BrickWall, Ruler, Truck, ChevronRight, His
 import { Link } from 'react-router-dom';
 import Header from '../Components/header';
 import Footer from '../Components/footer';
+import SEO from '../Components/SEO';
 
 // ─── BRICK WALL SVG BACKGROUND ───────────────────────────────────────────────
 const BrickWallBg = ({ opacity = 0.05, color = '#8B4513' }) => (
@@ -115,6 +116,15 @@ export default function Services() {
         .font-serif { font-family: 'Cormorant Garamond', serif; }
         .font-sans { font-family: 'Jost', sans-serif; }
       `}</style>
+
+      <SEO
+        title="Our Services — Brick Matching, Custom Making & Consultation"
+        description="Expert brick services by VR & Sons: brick matching, blending & weathering, custom brick making, technical consultation, and logistics support for construction projects."
+        keywords="brick matching, custom bricks, brick blending, brick consultation, construction logistics, brick weathering, brick services"
+        canonicalUrl="/services"
+        ogTitle="VR & Sons Services — Expert Brick Solutions"
+        ogDescription="From brick matching to custom making and technical consultation. Expert services for your construction needs."
+      />
 
       <Header />
 

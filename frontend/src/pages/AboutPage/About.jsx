@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import Navbar from "../../Components/header.jsx";
 import Footer from "../../Components/footer.jsx";
+import SEO from "../../Components/SEO";
 import { Link } from "react-router-dom";
 import {
   FaTrophy,
@@ -417,6 +418,14 @@ export default function AboutPage() {
   return (
     <div>
       <Navbar />
+      <SEO
+        title="About Us — Our Legacy Since 1986"
+        description="Learn about VR & Sons Bricks, Gujarat's trusted brick manufacturer since 1986. 40+ years of excellence, 312+ projects, and 300+ happy clients across India."
+        keywords="about VR Sons, brick manufacturer Gujarat, brick company history, construction company India, brick manufacturing legacy"
+        canonicalUrl="/about"
+        ogTitle="About VR & Sons Bricks — 40+ Years of Excellence"
+        ogDescription="Gujarat's trusted brick manufacturer since 1986. Learn about our legacy, values, and commitment to quality construction materials."
+      />
       <div
         className="bg-stone-50 text-stone-800 overflow-x-hidden"
         style={{ fontFamily: "'Jost', sans-serif" }}

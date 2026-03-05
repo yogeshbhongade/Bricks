@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Header from "../../Components/header.jsx";
 import Footer from "../../Components/footer.jsx";
+import SEO from "../../Components/SEO";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -416,6 +417,14 @@ export default function ProjectPage() {
 
   return (
     <>
+      <SEO
+        title="Our Projects — Architecture That Inspires"
+        description="Explore VR & Sons portfolio of 300+ construction projects across India. Industrial, commercial, and residential builds showcasing our premium bricks in action."
+        keywords="brick projects, construction projects India, residential construction, commercial buildings, industrial projects, VR Sons projects"
+        canonicalUrl="/projects"
+        ogTitle="VR & Sons Projects — 300+ Builds Across India"
+        ogDescription="Explore our portfolio of industrial, commercial, and residential construction projects built with premium bricks."
+      />
       <Header />
       <div className="min-h-screen bg-stone-50 text-stone-800" style={{ fontFamily: "'Jost', sans-serif" }}>
         <style>{`

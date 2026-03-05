@@ -42,6 +42,7 @@ import {
 
 import Header from "../../Components/header";
 import Footer from "../../Components/footer";
+import SEO from "../../Components/SEO";
 import { blogPosts } from "./blogData";
 
 /* ================= BRICK WALL PATTERN ================= */
@@ -558,6 +559,14 @@ export default function Blog() {
 
   return (
     <div className="relative min-h-screen bg-stone-50 flex flex-col overflow-hidden">
+      <SEO
+        title="Blog — Construction Insights & Industry Knowledge"
+        description="Read expert articles on brick manufacturing, construction tips, sustainability trends, and industry best practices from VR & Sons — Gujarat's trusted brick manufacturer."
+        keywords="construction blog, brick industry insights, building materials blog, construction tips, brick manufacturing articles, sustainability construction"
+        canonicalUrl="/blog"
+        ogTitle="VR & Sons Blog — Expert Construction Insights"
+        ogDescription="Expert articles on brick manufacturing, construction tips, and industry best practices from 40+ years of experience."
+      />
       {/* Brick Background */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <BrickWall opacity={0.05} color="#8B4513" />

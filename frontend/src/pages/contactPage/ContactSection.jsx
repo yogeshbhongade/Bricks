@@ -16,6 +16,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Header from "../../Components/header";
 import Footer from "../../Components/footer";
+import SEO from "../../Components/SEO";
 import { useNavigate } from "react-router-dom";
 
 /* ================= BRICK WALL ================= */
@@ -182,6 +183,14 @@ export default function ContactSection() {
 
   return (
     <div className="bg-stone-50 min-h-screen flex flex-col">
+      <SEO
+        title="Contact Us — Get in Touch"
+        description="Contact VR & Sons Bricks for inquiries, quotes, and technical support. Visit us at Kamrej Char Rasta, Gujarat or call +91 98254 74047."
+        keywords="contact VR Sons, brick supplier contact, brick inquiry, construction materials Gujarat, brick quote"
+        canonicalUrl="/contact"
+        ogTitle="Contact VR & Sons Bricks — Gujarat's Trusted Manufacturer"
+        ogDescription="Reach out to our sales & technical team for brick inquiries, quotes, and project support."
+      />
       <Header />
 
       {/* Spinner keyframe styles */}

@@ -5,7 +5,7 @@ import {
   ChevronRight, CheckCircle, AlertCircle, Scale, Users
 } from 'lucide-react';
 import { Link ,useNavigate} from 'react-router-dom';
-import { Helmet } from 'react-helmet';
+import SEO from '../Components/SEO';
 import { motion } from 'framer-motion';
 import Header from '../Components/header'; 
 import Footer from '../Components/footer'; 
@@ -60,10 +60,14 @@ export default function Terms() {
 
   return (
     <div className="min-h-screen bg-stone-50 text-stone-800 antialiased flex flex-col">
-      <Helmet>
-        <title>Terms of Service | VR & Sons Bricks - Since 1986</title>
-        <meta name="description" content="Review our terms of service for premium construction materials including red bricks, fly ash bricks, and paver blocks." />
-      </Helmet>
+      <SEO
+        title="Terms of Service"
+        description="Review VR & Sons Bricks terms of service for premium construction materials including red bricks, fly ash bricks, and paver blocks. Pricing, delivery, and liability terms."
+        keywords="terms of service, brick supply terms, construction materials terms, VR Sons terms, brick delivery terms"
+        canonicalUrl="/terms"
+        ogTitle="Terms of Service | VR & Sons Bricks"
+        ogDescription="Our terms of service for brick supplies — pricing, payments, delivery, and liability."
+      />
 
       {/* ANIMATION STYLES */}
       <style>{`

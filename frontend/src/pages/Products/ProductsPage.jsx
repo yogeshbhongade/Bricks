@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Helmet } from "react-helmet";
+import SEO from "../../Components/SEO";
 import { AlignCenter } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import ProductCard from "./ProductCard";
@@ -377,6 +377,14 @@ const ProductsPage = () => {
 
   return (
     <>
+      <SEO
+        title="Products — Premium Brick Collection"
+        description="Browse VR & Sons premium brick collection: red bricks, fly ash bricks, paver blocks, and more. 7 distinctive types crafted for strength, durability, and architectural beauty."
+        keywords="buy bricks, red bricks, fly ash bricks, paver blocks, brick collection, construction bricks, Gujarat bricks, premium bricks"
+        canonicalUrl="/products"
+        ogTitle="VR & Sons Brick Collection — Premium Construction Materials"
+        ogDescription="Discover our 7 distinctive brick types engineered for strength, durability and timeless beauty."
+      />
       <Header />
       <div
         className="min-h-screen bg-stone-50 text-stone-800"

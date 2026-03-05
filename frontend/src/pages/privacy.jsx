@@ -5,7 +5,7 @@ import {
   AlertCircle, Scale, Users, Sparkles, Building2, Phone, MapPin
 } from 'lucide-react';
 import { Link ,useNavigate} from 'react-router-dom';
-import { Helmet } from 'react-helmet';
+import SEO from '../Components/SEO';
 import { motion } from 'framer-motion';
 import Header from '../Components/header'; 
 import Footer from '../Components/footer'; 
@@ -59,10 +59,14 @@ export default function Privacy() {
 
   return (
     <div className="min-h-screen bg-stone-50 text-stone-800 antialiased flex flex-col">
-      <Helmet>
-        <title>Privacy Policy | VR & Sons Bricks - Since 1986</title>
-        <meta name="description" content="Privacy Policy for VR & Sons Bricks regarding data collection, usage, and security measures." />
-      </Helmet>
+      <SEO
+        title="Privacy Policy"
+        description="Privacy Policy for VR & Sons Bricks regarding data collection, usage, and security measures. Learn how we protect your personal information."
+        keywords="privacy policy, data protection, VR Sons privacy, brick company privacy, data security"
+        canonicalUrl="/privacy"
+        ogTitle="Privacy Policy | VR & Sons Bricks"
+        ogDescription="How VR & Sons Bricks protects your personal information. Our privacy and data security practices."
+      />
 
       {/* ANIMATION STYLES */}
       <style>{`
