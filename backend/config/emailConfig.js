@@ -1,19 +1,23 @@
-const nodemailer = require('nodemailer');
-
-const transporter = nodemailer.createTransport({
-  service: 'gmail', // You can use any email service
-  auth: {
-    user: process.env.EMAIL_USER, // Your email
-    pass: process.env.EMAIL_PASS  // Your email password or app password
-  }
-});
+const axios = require("axios");
 
 const sendOTPEmail = async (email, otp) => {
-  const mailOptions = {
-    from: process.env.EMAIL_USER,
-    to: email,
-    subject: 'VR & SONS - Password Reset OTP',
-    html: `
+  try {
+
+    const response = await axios.post(
+      "https://api.brevo.com/v3/smtp/email",
+      {
+        sender: {
+          name: "VR & SONS",
+          email: process.env.BREVO_EMAIL
+        },
+
+        to: [
+          { email: email }
+        ],
+
+        subject: "VR & SONS - Password Reset OTP",
+
+       htmlContent:  `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 10px;">
         <div style="text-align: center; margin-bottom: 30px;">
           <h1 style="color: #7C2F26; font-size: 32px; margin: 0;">VR & SONS</h1>
@@ -35,23 +39,24 @@ const sendOTPEmail = async (email, otp) => {
         </div>
       </div>
     `
-  };
+      },
+      {
+        headers: {
+          "api-key": process.env.BREVO_API_KEY,
+          "Content-Type": "application/json"
+        }
+      }
+    );
 
-  try {
-    await transporter.sendMail(mailOptions);
-    console.log('OTP email sent successfully');
+    console.log("OTP email sent successfully");
     return true;
+
   } catch (error) {
-    console.error('Error sending email:', error);
+
+    console.error("Error sending email:", error.response?.data || error.message);
     return false;
+
   }
-  transporter.verify(function (error, success) {
-  if (error) {
-    console.log("Transporter error:", error);
-  } else {
-    console.log("Server is ready to take our messages");
-  }
-});
 };
 
 module.exports = { sendOTPEmail };

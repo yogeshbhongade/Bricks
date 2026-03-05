@@ -4,6 +4,7 @@ const { body, validationResult } = require("express-validator");
 const Admin = require("../models/Admin");
 const { protect } = require("../middleware/auth");
 const { sendOTPEmail } = require("../config/emailConfig");
+const { all } = require("axios");
 
 // Generate random OTP
 const generateOTP = () => {
@@ -51,6 +52,7 @@ router.post(
       if (secretKey !== process.env.ADMIN_SECRET_KEY) {
         return res.status(401).json({
           success: false,
+          field: "secretKey",
           message: "Invalid secret key. Access denied.",
         });
       }
@@ -139,7 +141,8 @@ router.post(
       if (!admin) {
         return res.status(401).json({
           success: false,
-          message: "Invalid credentials",
+          field: "email",
+          message: "Email not registered",
         });
       }
 
@@ -149,7 +152,8 @@ router.post(
       if (!isMatch) {
         return res.status(401).json({
           success: false,
-          message: "Invalid credentials",
+          field: "password",
+          message: "Incorrect Password",
         });
       }
 
@@ -225,14 +229,16 @@ router.post(
         console.log("❌ Invalid secret key");
         return res.status(401).json({
           success: false,
+          field: "secretKey",
           message: "Invalid secret key. Access denied.",
         });
       }
-      const admin = await Admin.findOne({ email }).lean();
+      const admin = await Admin.findOne({ email });
 
       if (!admin) {
         return res.status(404).json({
           success: false,
+          field: "email",
           message: "Email not registered",
         });
       }
@@ -254,6 +260,7 @@ router.post(
         console.log("❌ Failed to send email");
         return res.status(500).json({
           success: false,
+          field: "otp",
           message: "Failed to send OTP email. Please try again.",
         });
       }
@@ -304,6 +311,7 @@ router.post(
       if (!admin) {
         return res.status(404).json({
           success: false,
+          field: "email",
           message: "Email not registered",
         });
       }
@@ -312,6 +320,7 @@ router.post(
       if (!admin.resetPasswordOTP || !admin.resetPasswordExpire) {
         return res.status(400).json({
           success: false,
+          field: "otp",
           message: "No OTP request found. Please request OTP again.",
         });
       }
@@ -320,6 +329,7 @@ router.post(
       if (admin.resetPasswordExpire < Date.now()) {
         return res.status(400).json({
           success: false,
+          field: "otp",
           message: "OTP has expired. Please request a new OTP.",
         });
       }
@@ -328,12 +338,14 @@ router.post(
       if (admin.resetPasswordOTP !== otp) {
         return res.status(400).json({
           success: false,
+          field: "otp",
           message: "Invalid OTP",
         });
       }
 
       res.status(200).json({
         success: true,
+        field: "otp",
         message: "OTP verified successfully",
       });
     } catch (error) {
@@ -382,6 +394,7 @@ router.post(
       if (!admin) {
         return res.status(404).json({
           success: false,
+          field: "email",
           message: "Email not registered",
         });
       }

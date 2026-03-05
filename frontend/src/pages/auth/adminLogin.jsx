@@ -10,6 +10,7 @@ import {
   FiLogIn,
   FiShield,
   FiArrowRight,
+  FiArrowLeft
 } from "react-icons/fi";
 import { toast } from "react-hot-toast";
 import "./auth.css";
@@ -92,7 +93,15 @@ const AdminLogin = () => {
     } catch (error) {
       console.error("Login error:", error);
       console.log("Error response:", error.response?.data);
-      toast.error(error.response?.data?.message || "Login failed");
+    const errorData = error.response?.data;
+
+if (errorData?.field) {
+  setErrors({
+    [errorData.field]: errorData.message
+  });
+} else {
+  toast.error(errorData?.message || "Login failed");
+}
     } finally {
       setLoading(false);
     }
@@ -101,6 +110,9 @@ const AdminLogin = () => {
   const handleRegisterClick = () => {
     navigate("/admin-register");
   };
+  const handleLoginClick = () => {
+    navigate("/");
+  }
 
   return (
     <div className="admin-auth">
@@ -146,6 +158,9 @@ const AdminLogin = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
           >
+             <button onClick={handleLoginClick} className="back-to-Homepage">
+                        <FiArrowLeft /> Back to Home
+                      </button>
             <div className="auth-form-header">
               <h2>Admin Login</h2>
               <p>Welcome back! Please enter your credentials</p>
