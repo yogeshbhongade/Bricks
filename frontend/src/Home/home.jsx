@@ -959,6 +959,10 @@ export default function Home() {
     <div className="antialiased bg-stone-50 selection:bg-orange-200 selection:text-orange-900 relative">
       <Helmet>
         <title>VR & Sons | Premium Bricks Since 1986</title>
+        <meta
+  name="description"
+  content="VR & Sons is a trusted brick manufacturer and supplier since 1986. We provide durable, eco-friendly, high-strength bricks for residential and commercial construction projects."
+/>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
