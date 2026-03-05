@@ -5,9 +5,9 @@ const multer = require("multer");
 const {addProduct, getProducts, deleteProduct, toggleStatus, getProductById, editProduct} = require("../controller/ProductManage.controller")
 const { addCategory, getAllCategories, deleteCategory } = require('../controller/Category.controller');
 const { protect } = require('../middleware/auth');
+const { upload } = require("../config/cloudinary"); 
 
 const storage = multer.diskStorage({});
-const upload = multer({ storage });
 
 const cacheControl = (seconds) => (req, res, next) => {
   res.set('Cache-Control', `public, max-age=${seconds}`);
@@ -23,7 +23,7 @@ router.delete('/categories/:id',protect, deleteCategory);
 
 router.delete("/delete-product/:id",protect, deleteProduct);
 router.patch("/toggle-status/:id",protect, toggleStatus);
-router.put("/edit-product/:id",protect, editProduct);
+router.put("/edit-product/:id", upload.array("images") ,protect, editProduct);
 router.get("/:id", getProductById);
 
 

@@ -50,30 +50,28 @@ const ProductDetails = ({ product, onBack }) => {
   const [loading, setLoading] = useState(true);
   const productId = product?._id;
 
-  useEffect(() => {
+useEffect(() => {
     const fetchFullDetails = async () => {
       if (!productId) return;
 
       try {
         setLoading(true);
-        const response = await fetch("http://localhost:5000/api/profile/update", {
-          method: "PUT",
+        // Changed to GET and removed body/formData
+        const response = await fetch(`http://localhost:5000/api/products/${productId}`, {
+          method: "GET",
           headers: {
             "Content-Type": "application/json",
             "Authorization": `Bearer ${localStorage.getItem("token")}`,
           },
-          body: JSON.stringify(formData),
         });
+        
         const data = await response.json();
 
         if (data.success) {
           setDetailedProduct(data.product);
+        } else {
+          console.error("Fetch failed:", data.message);
         }
-        if (response.ok) {
-      alert("Profile Updated Successfully!");
-    } else {
-      alert(data.message || "Update failed");
-    }
       } catch (error) {
         console.error("Error fetching detailed data:", error);
       } finally {
@@ -83,6 +81,7 @@ const ProductDetails = ({ product, onBack }) => {
 
     fetchFullDetails();
   }, [productId]);
+
 
   /* ✅ Always open page from TOP */
   useEffect(() => {
