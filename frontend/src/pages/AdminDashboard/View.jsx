@@ -225,14 +225,14 @@ const ProductDetails = ({ product, onBack }) => {
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {[
                 // ["Brick Type", product.brickType || "Fly Ash"],
-                ["Size", product.specifications.size || "190 × 90 × 90 mm"],
-                ["Strength", product.specifications.strength || "10 N/mm²"],
+                ["Size", product.specifications?.size || "190 × 90 × 90 mm"],
+                ["Strength", product.specifications?.strength || "10 N/mm²"],
                 [
                   "Water Absorption",
-                  product.specifications.waterAbsorption || "< 15%",
+                  product.specifications?.waterAbsorption || "< 15%",
                 ],
                 ["Finish", product.finish || "Smooth"],
-                ["weight", product.specifications.weight || "NA"],
+                ["weight", product.specifications?.weight || "NA"],
               ].map(([label, value], i) => (
                 <AnimatedCard key={i}>
                   <Spec label={label} value={value} />

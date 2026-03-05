@@ -196,13 +196,13 @@ const ProductCard = ({ product, viewMode }) => {
               <svg className="w-4 h-4 text-orange-600 mx-auto mb-0.5" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 17v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.381z" clipRule="evenodd" />
               </svg>
-              <div className="font-bold text-stone-900 text-xs">{product.specifications.strength}</div>
+              <div className="font-bold text-stone-900 text-xs">{product.specifications?.strength}</div>
             </div>
             <div className="text-center p-2 bg-orange-50 rounded-md border border-orange-100">
               <svg className="w-4 h-4 text-orange-600 mx-auto mb-0.5" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M8 16.5a1 1 0 01-1-1V6.414l-4.293 4.293a1 1 0 01-1.414-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L9 6.414V15.5a1 1 0 01-1 1z" clipRule="evenodd" />
               </svg>
-              <div className="font-bold text-stone-900 text-xs">{product.specifications.weight}</div>
+              <div className="font-bold text-stone-900 text-xs">{product.specifications?.weight}</div>
             </div>
           </div>
         </div>

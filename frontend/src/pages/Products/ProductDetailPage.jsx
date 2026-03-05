@@ -600,7 +600,7 @@ useEffect(() => {
     </p>
 
     <p className="text-lg sm:text-xl font-bold text-stone-900 break-words">
-      {product.specifications.strength}
+      {product.specifications?.strength}
     </p>
   </div>
 
@@ -615,7 +615,7 @@ useEffect(() => {
     </p>
 
     <p className="text-lg sm:text-xl font-bold text-stone-900 break-words">
-      {product.specifications.size}
+      {product.specifications?.size}
     </p>
   </div>
 
@@ -630,7 +630,7 @@ useEffect(() => {
     </p>
 
     <p className="text-lg sm:text-xl font-bold text-stone-900 break-words">
-      {product.specifications.weight}
+      {product.specifications?.weight}
     </p>
   </div>
 
@@ -645,7 +645,7 @@ useEffect(() => {
     </p>
 
     <p className="text-lg sm:text-xl font-bold text-stone-900 break-words">
-      {product.specifications.waterAbsorption}
+      {product.specifications?.waterAbsorption}
     </p>
   </div>
 
