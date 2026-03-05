@@ -184,6 +184,23 @@ export default function ContactSection() {
     <div className="bg-stone-50 min-h-screen flex flex-col">
       <Header />
 
+      {/* Spinner keyframe styles */}
+      <style>{`
+        @keyframes contact-spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+        .contact-spinner {
+          width: 18px;
+          height: 18px;
+          border: 2.5px solid rgba(255,255,255,0.35);
+          border-top-color: #ffffff;
+          border-radius: 50%;
+          animation: contact-spin 0.7s linear infinite;
+          flex-shrink: 0;
+        }
+      `}</style>
+
       <main className="flex-grow">
         {/* HERO */}
         <section className="relative h-[600px] flex items-center justify-center text-center text-white">
@@ -454,9 +471,17 @@ export default function ContactSection() {
 
                       <button
                         type="submit"
-                        className="w-full cursor-pointer bg-red-700 text-white py-3 rounded-xl uppercase tracking-widest text-sm hover:bg-red-800 hover:shadow-lg transition-all duration-300"
+                        disabled={loading}
+                        className="w-full cursor-pointer bg-red-700 text-white py-3 rounded-xl uppercase tracking-widest text-sm hover:bg-red-800 hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-3 disabled:opacity-80 disabled:cursor-not-allowed"
                       >
-                        Submit Inquiry
+                        {loading ? (
+                          <>
+                            <div className="contact-spinner" />
+                            Processing...
+                          </>
+                        ) : (
+                          "Submit Inquiry"
+                        )}
                       </button>
                     </form>
                   </motion.div>
